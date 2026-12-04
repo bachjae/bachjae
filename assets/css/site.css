@@ -80,7 +80,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .hero-kicker{grid-column:1;grid-row:2;display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;color:var(--fg-2);position:relative;z-index:4}
 .hero-kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .hero-title{grid-column:1;grid-row:3;margin:0;font:var(--display-weight) clamp(64px,10.4vw,172px)/.88 var(--f-display);letter-spacing:var(--display-track);text-transform:var(--display-case);position:relative;z-index:4}
-.t-line{display:block;overflow:hidden;padding-bottom:.06em}
+.t-line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em}
 .t-word{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
 .t-line:nth-child(2) .t-word{transition-delay:.08s}
 .ready .t-word{transform:none}
