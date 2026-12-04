@@ -126,7 +126,8 @@ a:hover .arrow{transform:translate(2px,-2px)}
 
 /* signal hero */
 [data-theme="signal"] .hero-grid{display:block;position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc((100vw - 2*var(--pad))/12) calc((100vw - 2*var(--pad))/12);background-position:var(--pad) 0;opacity:.55}
-[data-theme="signal"] .hero-title{font-size:clamp(68px,12.6vw,210px);line-height:.86}
+[data-theme="signal"] .hero-title{font-size:clamp(60px,9vw,150px);line-height:.9}
+[data-theme="signal"] .t-word{white-space:nowrap}
 [data-theme="signal"] .hero-kicker{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
 [data-theme="signal"] .hero-kicker .dot{border-radius:0;width:6px;height:6px;animation:blink 1.4s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -148,7 +149,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
   [data-theme="ink"] .hanzi{top:auto;bottom:30%;font-size:140px}
   [data-theme="ink"] .ink-scene{height:48%;-webkit-mask-image:none;mask-image:none}
   [data-theme="blaze"] .hero-roles{order:5;grid-template-columns:repeat(2,1fr);gap:14px 16px}
-  [data-theme="signal"] .hero-title{font-size:clamp(60px,19vw,140px)}
+  [data-theme="signal"] .hero-title{font-size:clamp(52px,15vw,110px)}
   [data-theme="signal"] .sig-stats{position:relative;right:auto;bottom:auto;order:5;margin-top:28px;grid-template-columns:repeat(3,1fr)}
   [data-theme="signal"] .sig-stats div{padding:12px}
   [data-theme="signal"] .sig-stats b{font-size:28px}
