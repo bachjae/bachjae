@@ -28,6 +28,17 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 } catch (e) { console.error('renderer', e); canvas.remove(); }
+// No WebGL: show Blender-rendered stills in each 3D slot instead.
+const posterSrc = (k) => `assets/img/poster/${theme === 'ink' ? 'ink' : 'blaze'}_${k === 'hero' ? 'jae' : k}.webp`;
+function mountPosters() {
+  root.classList.add('no-gl');
+  document.querySelectorAll('[data-view]').forEach((el) => {
+    const img = new Image(); img.className = 'poster'; img.alt = ''; img.decoding = 'async';
+    img.loading = el.dataset.view === 'hero' ? 'eager' : 'lazy'; img.src = posterSrc(el.dataset.view); el.appendChild(img);
+  });
+}
+const swapPosters = () => document.querySelectorAll('.poster').forEach((img) => { img.src = posterSrc(img.parentElement.dataset.view); });
+if (!renderer) mountPosters();
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -277,7 +288,7 @@ document.querySelectorAll('.picker button').forEach((b) => b.addEventListener('c
   document.querySelectorAll('.picker button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   history.replaceState(null, '', '#v=' + theme);
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
-  views.forEach(applyTheme);
+  views.forEach(applyTheme); swapPosters();
 }));
 document.querySelectorAll('.picker button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.set === theme)));
 document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();

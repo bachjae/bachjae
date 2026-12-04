@@ -53,37 +53,117 @@ def profile_solid(prof, width_fn, m, p, lv=2, name='prof'):
     md = o.modifiers.new('bev', 'BEVEL'); md.width = .06; md.segments = 2
     sub(o, lv); finish(o, m, p); return o
 
+def seg(a, b, r, m, p, n=20, r2=None):
+    a = Vector(a); b = Vector(b); d = b - a
+    o = cyl(r, d.length, (a + b)/2, m=m, p=p, n=n, r2=r2); point_to(o, d); return o
+
+def bar(a, b, w, h, m, p, lv=2):
+    a = Vector(a); b = Vector(b); d = b - a
+    o = rb((w, h, d.length), (a + b)/2, m, p, lv=lv); point_to(o, d); return o
+
+def arc_band(c, R, r, a0, a1, widen, m, p):
+    o = torus(R, r, c, rot=(math.pi/2, 0, 0), m=m, p=p, maj=72, mn=16)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    dead = [v for v in bm.verts if not (a0 <= math.degrees(math.atan2(v.co.y, v.co.x)) % 360 <= a1)]
+    bmesh.ops.delete(bm, geom=dead, context='VERTS'); bm.to_mesh(o.data); bm.free()
+    o.scale = (1, 1, widen); return o
+
+def disc(c, R, m, p):
+    o = cyl(R, .018, c, rot=(math.pi/2, 0, 0), m=m, p=p, n=40)
+    for k in range(6):
+        a = k*math.pi/3
+        cyl(.03, .03, (c[0] + math.cos(a)*R*.72, c[1], c[2] + math.sin(a)*R*.72), rot=(math.pi/2, 0, 0), m=mat('dark_frame', '#2b2e35'), p=p, n=12)
+    return o
+
+
+def profile_solid2(prof, width_fn, m, p, lv=2, name='prof', ins=(.05, .05, .05), depth=.0):
+    bm = bmesh.new(); L = []; R = []
+    for x, z in prof:
+        w = width_fn(x, z)
+        L.append(bm.verts.new((x, -w, z))); R.append(bm.verts.new((x, w, z)))
+    fl = bm.faces.new(L[::-1]); fr = bm.faces.new(R)
+    n = len(prof)
+    for i in range(n):
+        j = (i+1) % n; bm.faces.new((L[i], L[j], R[j], R[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    for f0 in (fl, fr):
+        f = f0
+        for t in ins:
+            r = bmesh.ops.inset_region(bm, faces=[f], thickness=t, depth=depth)
+        bmesh.ops.poke(bm, faces=[f])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    md = o.modifiers.new('bev', 'BEVEL'); md.width = .05; md.segments = 2; md.limit_method = 'ANGLE'
+    sub(o, lv); finish(o, m, p); return o
+
 def motorcycle():
     p = empty('riding')
-    BL = mat('accent_yamaha_blue', '#1d4fd8', .3)
+    BL = mat('accent_yamaha_blue', '#1d4fd8', .28)
+    BLD = mat('accent_yamaha_blue_deep', '#16307a', .35)
     WH = mat('light_fairing', '#f3f4f6', .35)
-    BK = mat('dark_tire', '#141518', .7)
-    GR = mat('dark_frame', '#2b2e35', .5)
-    MT = mat('metal_chrome', '#c9ccd2', .2, 1)
-    GLS = mat('dark_screen', '#18212c', .05)
+    BK = mat('dark_tire', '#141518', .75)
+    GR = mat('dark_frame', '#2b2e35', .45)
+    MT = mat('metal_chrome', '#c9ccd2', .18, 1)
+    GD = mat('metal_gold', '#c9a24a', .3, 1)
+    GLS = mat('dark_screen', '#1c2633', .05)
     LT = mat('light_lamp', '#fffbe8', .2, emit=3)
-    wheel(p, (1.25, 0, .55), .55, .24, BK, GR, MT)
-    wheel(p, (-1.15, 0, .56), .56, .3, BK, GR, MT)
-    prof = [(1.36, 1.22), (1.18, 1.06), (.8, .98), (.66, .58), (.2, .4), (-.3, .42), (-.5, .62), (-.55, .98),
-            (-.95, 1.2), (-1.38, 1.44), (-1.25, 1.52), (-.75, 1.42), (-.22, 1.36), (.2, 1.56), (.58, 1.52), (.88, 1.5), (1.15, 1.38)]
-    def wf(x, z):
-        if x < -.4: return .2 + .25*max(0, (x + 1.4))/1.0
-        if x > .75: return .36 - .2*(x - .75)/.65
-        return .38 if z > .9 else .32
-    profile_solid(prof, wf, BL, p, name='fairing')
-    # white racing panels + number board feel
-    for s_ in (-1, 1):
-        tb((.7, .03, .12), (.1, s_*.34, .78), WH, p, fz=.4, dz=.18, lv=1, cuts=1)
-        tb((.45, .03, .06), (-.95, s_*.25, 1.32), WH, p, fz=.5, dz=.1, lv=1, cuts=1, rot=(0, .3, 0))
-        sphere(.06, (1.3, s_*.1, 1.17), scale=(.5, 1.5, .5), m=LT, p=p)
-        sphere(.05, (.92, s_*.34, 1.55), scale=(1.2, 1.3, .6), m=GR, p=p)
-        f = cyl(.035, .95, (1.1, s_*.17, .98), rot=(0, -.33, 0), m=MT, p=p, n=16)
-    tb((.36, .5, .04), (.98, 0, 1.53), GLS, p, fy=.6, rot=(0, -.6, 0), lv=2, cuts=1)
-    tb((.6, .5, .1), (-.42, 0, 1.4), BK, p, fy=.9, by=.75, lv=2, rot=(0, .06, 0))
-    sphere(.045, (-1.36, 0, 1.47), scale=(.4, 2.4, .6), m=mat('accent_tail', '#ff3b30', .3, emit=2), p=p)
-    cyl(.075, .5, (-.62, -.28, .58), rot=(0, math.pi/2 - .3, 0), m=MT, p=p, n=24)
-    rb((.9, .07, .1), (-.62, .2, .58), GR, p, rot=(0, -.05, 0))
-    cyl(.022, .55, (.86, 0, 1.42), rot=(math.pi/2, 0, 0), m=GR, p=p)
+    RD = mat('accent_tail', '#ff3b30', .3, emit=2)
+    F = Vector((1.2, 0, .55)); B = Vector((-1.2, 0, .56))
+    wheel(p, F, .55, .22, BK, GR, MT); wheel(p, B, .56, .3, BK, GR, MT)
+    for s in (-1, 1): disc(F + Vector((0, s*.15, 0)), .3, MT, p)
+    disc(B + Vector((0, -.19, 0)), .2, MT, p)
+    # fork (upside-down: gold tubes low, dark sliders high)
+    H = Vector((.8, 0, 1.46))
+    for s in (-1, 1):
+        o = Vector((0, s*.13, 0))
+        a = F + o; b = H + o; m_ = a + (b - a)*.48
+        seg(a, m_, .045, GD, p); seg(m_, b + (b - a)*.05, .062, GR, p)
+    seg(F + Vector((0, -.14, 0)), F + Vector((0, .14, 0)), .03, MT, p)
+    arc_band(F, .6, .05, 25, 120, 2.6, BL, p)
+    # frame + swingarm
+    for s in (-1, 1):
+        seg(H + Vector((-.05, s*.12, -.05)), Vector((-.12, s*.2, .92)), .045, GR, p)
+        bar(Vector((-.12, s*.2, .82)), B + Vector((0, s*.19, 0)), .06, .14, GR, p)
+        cyl(.03, .1, (-.32, s*.32, .78), rot=(math.pi/2, 0, 0), m=MT, p=p, n=12)   # rider pegs
+        cyl(.025, .08, (-.75, s*.29, .86), rot=(math.pi/2, 0, 0), m=MT, p=p, n=12)  # pillion pegs
+    # engine
+    rb((.62, .34, .46), (.22, 0, .72), GR, p, lv=2)
+    for k in range(4): rb((.3, .38, .025), (.48, 0, .9 + k*.05), GR, p, lv=1, rot=(0, -.35, 0))
+    rb((.3, .4, .2), (.05, 0, .5), MT, p, lv=2)
+    # exhaust: headers + underbelly can on the right
+    curve_obj('hdr', [(.6, .1, .76), (.64, .14, .48), (.4, .2, .34), (.05, .27, .32)], [1]*4, .035, MT, p)
+    seg(Vector((.08, .28, .31)), Vector((-.5, .3, .48)), .1, GR, p, n=28)
+    seg(Vector((-.5, .3, .48)), Vector((-.6, .31, .51)), .072, MT, p, n=24)
+    # one fairing shell: nose over the wheel, sides wrapping the engine
+    shell = [(1.62, 1.27), (1.5, 1.18), (1.28, 1.19), (1.04, 1.16), (.84, 1.06), (.68, .86), (.6, .62), (.55, .45),
+             (.2, .42), (-.02, .55), (.0, .86), (.22, 1.12), (.5, 1.28), (.72, 1.47), (.98, 1.52), (1.26, 1.46), (1.5, 1.36)]
+    profile_solid2(shell, lambda x, z: max(.1, .34 - .24*max(0, x - .95)/.67), BL, p, name='shell')
+    for s in (-1, 1):
+        sphere(.09, (1.53, s*.085, 1.25), scale=(.5, .75, .34), m=GLS, p=p)
+        rb((.03, .13, .02), (1.57, s*.085, 1.28), LT, p, lv=1, rot=(0, .6, s*.25))
+        seg((1.0, s*.3, 1.4), (1.04, s*.41, 1.48), .012, GR, p)
+        sphere(.036, (1.05, s*.43, 1.5), scale=(1.3, .6, .75), m=GR, p=p)   # mirrors
+        tb((.66, .025, .1), (.56, s*.345, .84), WH, p, fz=.35, dz=.18, lv=1, cuts=1)
+        tb((.5, .025, .05), (.46, s*.345, .68), BLD, p, fz=.5, dz=.12, lv=1, cuts=1)
+        tb((.36, .02, .14), (.2, s*.315, 1.36), GR, p, fz=.7, lv=1, cuts=1)  # tank knee recess
+    tb((.42, .42, .06), (.88, 0, 1.56), mat('dark_windscreen', '#33465e', .15), p, fy=.5, rot=(0, -.5, 0), lv=2, cuts=1)
+    tank = [(.72, 1.38), (.6, 1.6), (.3, 1.66), (.02, 1.53), (-.02, 1.3), (.3, 1.2), (.6, 1.22)]
+    profile_solid2(tank, lambda x, z: .24 + .08*min(1, max(0, (x + .02)/.5)), BL, p, name='tank')
+    rb((.12, .16, .03), (.42, 0, 1.67), GR, p, lv=1)
+    for s in (-1, 1):
+        seg((.76, s*.1, 1.58), (.72, s*.34, 1.55), .02, MT, p)
+        seg((.72, s*.28, 1.55), (.71, s*.41, 1.54), .032, BK, p)
+    # seat + tail
+    rb((.6, .4, .1), (-.3, 0, 1.49), BK, p, lv=2, rot=(0, .08, 0))
+    tail = [(.02, 1.44), (-.5, 1.52), (-.95, 1.62), (-1.3, 1.71), (-1.28, 1.6), (-.95, 1.48), (-.5, 1.34), (-.02, 1.3)]
+    profile_solid2(tail, lambda x, z: max(.08, .28 - .2*max(0, -x)/1.3), BL, p, name='tail')
+    rb((.3, .2, .06), (-.8, 0, 1.62), BK, p, lv=2, rot=(0, .3, 0))
+    sphere(.04, (-1.3, 0, 1.66), scale=(.5, 2.2, .6), m=RD, p=p)
+    bar((-1.02, 0, 1.52), (-1.3, 0, 1.3), .03, .16, GR, p)
+    rb((.02, .22, .14), (-1.32, 0, 1.27), WH, p, lv=1, rot=(0, -.2, 0))
+    for s in (-1, 1):
+        seg((-1.2, s*.06, 1.44), (-1.25, s*.15, 1.44), .01, GR, p)
+        sphere(.026, (-1.27, s*.16, 1.44), scale=(1.5, .8, .8), m=mat('accent_amber', '#ff9f0a', .3, emit=1.5), p=p)
     return p
 
 def fix_wheels(p):
@@ -123,38 +203,73 @@ def drone():
     sphere(.025, (-.35, 0, .55), m=AC, p=p)
     return p
 
+def prism(pts2, t, y, m, p, name='br'):
+    bm = bmesh.new(); A = [bm.verts.new((x, y - t/2, z)) for x, z in pts2]; B = [bm.verts.new((x, y + t/2, z)) for x, z in pts2]
+    bm.faces.new(A[::-1]); bm.faces.new(B)
+    n = len(pts2)
+    for i in range(n):
+        j = (i+1) % n; bm.faces.new((A[i], A[j], B[j], B[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); finish(o, m, p, smooth=False); return o
+
 def guzheng():
     p = empty('guzheng')
-    WD = mat('wood_paulownia', '#8a4b2a', .45)
-    WD2 = mat('wood_dark', '#4b2616', .5)
-    ST = mat('metal_string', '#d8c28a', .3, .8)
+    TOP = mat('wood_paulownia', '#c48a55', .5)
+    WD2 = mat('wood_dark', '#4b2616', .45)
+    ST = mat('metal_string', '#e2cd92', .25, .9)
     BR = mat('light_bridge', '#f4efe6', .35)
     RD = mat('accent_red', '#b3262d', .4)
-    L = 2.6
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, .25))
-    o = bpy.context.object; o.scale = (L, .52, .16); bpy.ops.object.transform_apply(scale=True)
-    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=8, use_grid_fill=True)
-    for v in bm.verts:
-        t = v.co.x/(L/2)
-        if v.co.z > 0: v.co.z += .1*(1 - t*t) - .1*(v.co.y/.26)**2
-        v.co.y *= 1 - .12*(t + 1)/2   # narrows towards the far end
-    bm.to_mesh(o.data); bm.free(); sub(o, 2); finish(o, WD, p)
-    for x in (-L/2 + .12, L/2 - .12):
-        rb((.2, .54, .08), (x, 0, .41), WD2, p, lv=2)
-    n = 21
+    GD = mat('metal_gold', '#c9a24a', .3, 1)
+    L = 2.4; base = .56
+    def ztop(x): t = x/(L/2); return base + .2 + .05*(1 - t*t) + .03*t
+    def hw(x): t = (x/(L/2) + 1)/2; return .22 + .05*t
+    # dark sound box (walls)
+    for part, (z0, z1, m_, grow) in {'walls': (0, -.13, WD2, 0), 'board': (.035, -.005, TOP, .012)}.items():
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0)); o = bpy.context.object
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=10, use_grid_fill=True)
+        for v in bm.verts:
+            x = v.co.x*L; s = v.co.y*2; up = v.co.z > 0
+            w = hw(x) + grow
+            arch = .04*(1 - s*s) if up and part == 'board' else 0
+            v.co.x = x; v.co.y = s*w
+            v.co.z = ztop(x) + (z0 + arch if up else z1)
+        bm.to_mesh(o.data); bm.free()
+        md = o.modifiers.new('bev', 'BEVEL'); md.width = .015; md.segments = 2; md.limit_method = 'ANGLE'
+        sub(o, 1); finish(o, m_, p)
+    # gold inlay band on the long sides near the head
+    for s in (-1, 1):
+        rb((.9, .01, .035), (.6, s*(hw(.6) + .004), ztop(.6) - .07), GD, p, lv=1)
+    # head: raised tuning cover with red lacquer panel, and the head bridge
+    xh = L/2 - .18
+    rb((.36, 2*hw(xh) + .02, .09), (xh + .02, 0, ztop(xh) + .06), WD2, p, lv=2)
+    rb((.28, 2*hw(xh) - .08, .02), (xh + .02, 0, ztop(xh) + .11), RD, p, lv=1)
+    for k in range(3): sphere(.025, (xh - .06 + k*.08, 0, ztop(xh) + .125), scale=(1, 1, .4), m=GD, p=p)
+    rb((.04, 2*hw(xh - .22) - .04, .08), (xh - .22, 0, ztop(xh - .22) + .06), WD2, p, lv=1)
+    xt = -L/2 + .2
+    rb((.04, 2*hw(xt) - .04, .08), (xt, 0, ztop(xt) + .06), WD2, p, lv=1)
+    rb((.16, 2*hw(-L/2) + .02, .07), (-L/2 + .06, 0, ztop(-L/2) + .02), WD2, p, lv=2)
+    # 21 strings and the diagonal line of bridges
+    n = 21; x0, x1 = xt, xh - .22
     for i in range(n):
-        y = -.2 + .4*i/(n-1)
-        k = 1 - .12*.5
-        cyl(.0022, L - .3, (0, y*.94, .44), rot=(0, math.pi/2, 0), m=ST, p=p, n=6)
-        bx = -.6 + .9*(i/(n-1))  # diagonal line of bridges
-        z = .25 + .07 + .1*(1 - (bx/(L/2))**2)
-        tb((.05, .012, .06), (bx, y*.94, z + .05), BR, p, fz=.3, lv=1, cuts=0)
-    # decorative end with red tassel
-    sphere(.05, (-L/2 - .06, 0, .3), m=RD, p=p)
-    for k in range(5):
-        cyl(.008, .3, (-L/2 - .06, -.02 + .01*k, .12), m=RD, p=p, n=6)
-    # carved motif panel
-    rb((.35, .3, .015), (L/2 - .45, 0, .39), WD2, p, lv=1, rot=(0, -.08, 0))
+        t = i/(n - 1); y = (-.19 + .38*t)
+        zs = lambda x: ztop(x) + .1
+        a = Vector((x0, y, zs(x0))); b = Vector((x1, y, zs(x1)))
+        seg(a, b, .0055, ST, p, n=6)
+        bx = .55 - 1.05*t + .25*t*t
+        zb = zs(bx)
+        prism([(bx - .04, ztop(bx) + .01), (bx + .04, ztop(bx) + .01), (bx + .005, zb), (bx - .005, zb)], .016, y, BR, p)
+    # red tassel at the tail
+    sphere(.035, (-L/2 + .02, -hw(-L/2) - .03, ztop(-L/2) - .02), m=GD, p=p)
+    for k in range(7):
+        a = -.25 + k*.08
+        seg((-L/2 + .02, -hw(-L/2) - .03, ztop(-L/2) - .05), (-L/2 + .02 + math.sin(a)*.04, -hw(-L/2) - .03 + math.cos(a)*.03, ztop(-L/2) - .32), .007, RD, p, n=6)
+    # two X stands
+    for xs in (-L/2 + .38, L/2 - .42):
+        z = ztop(xs) - .14
+        for s in (-1, 1):
+            bar((xs, s*.24, 0), (xs, -s*.16, z), .05, .05, WD2, p, lv=1)
+        bar((xs, -.2, .1), (xs, .2, .1), .035, .035, WD2, p, lv=1)
     return p
 
 def lion():
