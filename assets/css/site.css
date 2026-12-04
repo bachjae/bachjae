@@ -178,6 +178,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .sec-title{margin:0;font:var(--display-weight) clamp(44px,6.4vw,96px)/.95 var(--f-display);letter-spacing:var(--display-track);text-transform:var(--display-case)}
 .sec-title em{font-style:italic;color:var(--fg-2)}
 [data-theme="blaze"] .pn{margin-left:-.07em}
+[data-theme="blaze"] .ap{margin:0 -.06em 0 -.1em}
 [data-theme="blaze"] .sec-title em{font-style:normal;color:var(--accent)}
 [data-theme="signal"] .sec-title em{font-style:normal;color:var(--accent)}
 .sec-sub{margin:18px 0 0;color:var(--fg-2)}
