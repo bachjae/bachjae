@@ -176,6 +176,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 [data-theme="blaze"] .eyebrow{color:var(--accent);font:600 15px var(--f-head);text-transform:none;letter-spacing:0}
 .sec-title{margin:0;font:var(--display-weight) clamp(44px,6.4vw,96px)/.95 var(--f-display);letter-spacing:var(--display-track);text-transform:var(--display-case)}
 .sec-title em{font-style:italic;color:var(--fg-2)}
+[data-theme="blaze"] .pn{margin-left:-.07em}
 [data-theme="blaze"] .sec-title em{font-style:normal;color:var(--accent)}
 [data-theme="signal"] .sec-title em{font-style:normal;color:var(--accent)}
 .sec-sub{margin:18px 0 0;color:var(--fg-2)}
@@ -245,7 +246,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .contact{text-align:center;padding-bottom:clamp(100px,14vw,180px)}
 .contact .eyebrow{justify-content:center}
 .contact-title{margin:0;font:var(--display-weight) clamp(56px,13vw,220px)/.9 var(--f-display);letter-spacing:var(--display-track);text-transform:var(--display-case)}
-.contact-title a{display:inline-flex;align-items:center;gap:.12em;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .6s var(--ease),color .3s}
+.contact-title a{display:inline-flex;align-items:center;gap:.12em;padding-bottom:.16em;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .6s var(--ease),color .3s}
 .contact-title a:hover{color:var(--accent);background-size:100% 2px}
 .contact-title .arrow{width:.45em;height:.45em}
 [data-theme="ink"] .contact-title{font-style:italic}
