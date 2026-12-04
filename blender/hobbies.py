@@ -96,6 +96,19 @@ def profile_solid2(prof, width_fn, m, p, lv=2, name='prof', ins=(.05, .05, .05),
     md = o.modifiers.new('bev', 'BEVEL'); md.width = .05; md.segments = 2; md.limit_method = 'ANGLE'
     sub(o, lv); finish(o, m, p); return o
 
+X = (math.pi/2, 0, 0)
+
+def sport_wheel(p, c, R, tw, th, TIRE, RIM, HUB):
+    c = Vector(c)
+    o = torus(R - th/2, th/2, c, rot=X, m=TIRE, p=p, maj=72, mn=20); o.scale = (1, 1, tw/th)
+    o = torus(R - th - .012, .02, c, rot=X, m=RIM, p=p, maj=64, mn=10); o.scale = (1, 1, tw*.42/.02)
+    cyl(.075, tw*.85, c, rot=X, m=HUB, p=p, n=24)
+    for k in range(5):
+        a = k*2*math.pi/5 + .25
+        for da in (-.11, .11):
+            d0 = Vector((math.cos(a), 0, math.sin(a))); d1 = Vector((math.cos(a + da), 0, math.sin(a + da)))
+            bar(c + d0*.07, c + d1*(R - th - .02), .03, .036, RIM, p, lv=1)
+
 def motorcycle():
     p = empty('riding')
     BL = mat('accent_yamaha_blue', '#1d4fd8', .28)
@@ -106,65 +119,89 @@ def motorcycle():
     MT = mat('metal_chrome', '#c9ccd2', .18, 1)
     GD = mat('metal_gold', '#c9a24a', .3, 1)
     GLS = mat('dark_screen', '#1c2633', .05)
+    SCR = mat('dark_windscreen', '#33465e', .15)
     LT = mat('light_lamp', '#fffbe8', .2, emit=3)
     RD = mat('accent_tail', '#ff3b30', .3, emit=2)
-    F = Vector((1.2, 0, .55)); B = Vector((-1.2, 0, .56))
-    wheel(p, F, .55, .22, BK, GR, MT); wheel(p, B, .56, .3, BK, GR, MT)
-    for s in (-1, 1): disc(F + Vector((0, s*.15, 0)), .3, MT, p)
-    disc(B + Vector((0, -.19, 0)), .2, MT, p)
-    # fork (upside-down: gold tubes low, dark sliders high)
-    H = Vector((.8, 0, 1.46))
+    DSC = mat('metal_disc', '#b9bec7', .4, .5)
+    AMB = mat('accent_amber', '#ff9f0a', .3, emit=1.5)
+    F = Vector((1.22, 0, .56)); B = Vector((-1.2, 0, .57))
+    sport_wheel(p, F, .56, .2, .15, BK, BL, MT)
+    sport_wheel(p, B, .57, .27, .17, BK, BL, MT)
     for s in (-1, 1):
-        o = Vector((0, s*.13, 0))
-        a = F + o; b = H + o; m_ = a + (b - a)*.48
-        seg(a, m_, .045, GD, p); seg(m_, b + (b - a)*.05, .062, GR, p)
-    seg(F + Vector((0, -.14, 0)), F + Vector((0, .14, 0)), .03, MT, p)
-    arc_band(F, .6, .05, 25, 120, 2.6, BL, p)
-    # frame + swingarm
+        torus(.225, .045, F + Vector((0, s*.115, 0)), rot=X, scale=(1, 1, .2), m=DSC, p=p, maj=56, mn=8)
+        rb((.12, .05, .2), F + Vector((-.2, s*.135, .12)), GR, p, lv=1, rot=(0, -.6, 0))   # calipers
+    torus(.155, .035, B + Vector((0, -.15, 0)), rot=X, scale=(1, 1, .25), m=DSC, p=p, maj=48, mn=8)
+    rb((.1, .04, .14), B + Vector((-.12, -.17, -.12)), GR, p, lv=1, rot=(0, .8, 0))
+    cyl(.15, .012, B + Vector((0, .15, 0)), rot=X, m=GR, p=p, n=32)                          # sprocket
+    # USD fork
+    H = Vector((.86, 0, 1.4))
     for s in (-1, 1):
-        seg(H + Vector((-.05, s*.12, -.05)), Vector((-.12, s*.2, .92)), .045, GR, p)
-        bar(Vector((-.12, s*.2, .82)), B + Vector((0, s*.19, 0)), .06, .14, GR, p)
-        cyl(.03, .1, (-.32, s*.32, .78), rot=(math.pi/2, 0, 0), m=MT, p=p, n=12)   # rider pegs
-        cyl(.025, .08, (-.75, s*.29, .86), rot=(math.pi/2, 0, 0), m=MT, p=p, n=12)  # pillion pegs
-    # engine
-    rb((.62, .34, .46), (.22, 0, .72), GR, p, lv=2)
-    for k in range(4): rb((.3, .38, .025), (.48, 0, .9 + k*.05), GR, p, lv=1, rot=(0, -.35, 0))
-    rb((.3, .4, .2), (.05, 0, .5), MT, p, lv=2)
-    # exhaust: headers + underbelly can on the right
-    curve_obj('hdr', [(.6, .1, .76), (.64, .14, .48), (.4, .2, .34), (.05, .27, .32)], [1]*4, .035, MT, p)
-    seg(Vector((.08, .28, .31)), Vector((-.5, .3, .48)), .1, GR, p, n=28)
-    seg(Vector((-.5, .3, .48)), Vector((-.6, .31, .51)), .072, MT, p, n=24)
-    # one fairing shell: nose over the wheel, sides wrapping the engine
-    shell = [(1.62, 1.27), (1.5, 1.18), (1.28, 1.19), (1.04, 1.16), (.84, 1.06), (.68, .86), (.6, .62), (.55, .45),
-             (.2, .42), (-.02, .55), (.0, .86), (.22, 1.12), (.5, 1.28), (.72, 1.47), (.98, 1.52), (1.26, 1.46), (1.5, 1.36)]
-    profile_solid2(shell, lambda x, z: max(.1, .34 - .24*max(0, x - .95)/.67), BL, p, name='shell')
+        o = Vector((0, s*.15, 0)); a = F + o; b = H + o; m_ = a + (b - a)*.5
+        seg(a, m_, .042, GD, p); seg(m_, b + (b - a)*.1, .058, GR, p)
+    seg(F + Vector((0, -.17, 0)), F + Vector((0, .17, 0)), .03, MT, p)
+    fe = arc_band(F, .6, .035, 35, 125, 2.4, BL, p)
+    # frame, pivot, swingarm, shock
+    P = Vector((-.08, 0, .78))
     for s in (-1, 1):
-        sphere(.09, (1.53, s*.085, 1.25), scale=(.5, .75, .34), m=GLS, p=p)
-        rb((.03, .13, .02), (1.57, s*.085, 1.28), LT, p, lv=1, rot=(0, .6, s*.25))
-        seg((1.0, s*.3, 1.4), (1.04, s*.41, 1.48), .012, GR, p)
-        sphere(.036, (1.05, s*.43, 1.5), scale=(1.3, .6, .75), m=GR, p=p)   # mirrors
-        tb((.66, .025, .1), (.56, s*.345, .84), WH, p, fz=.35, dz=.18, lv=1, cuts=1)
-        tb((.5, .025, .05), (.46, s*.345, .68), BLD, p, fz=.5, dz=.12, lv=1, cuts=1)
-        tb((.36, .02, .14), (.2, s*.315, 1.36), GR, p, fz=.7, lv=1, cuts=1)  # tank knee recess
-    tb((.42, .42, .06), (.88, 0, 1.56), mat('dark_windscreen', '#33465e', .15), p, fy=.5, rot=(0, -.5, 0), lv=2, cuts=1)
-    tank = [(.72, 1.38), (.6, 1.6), (.3, 1.66), (.02, 1.53), (-.02, 1.3), (.3, 1.2), (.6, 1.22)]
-    profile_solid2(tank, lambda x, z: .24 + .08*min(1, max(0, (x + .02)/.5)), BL, p, name='tank')
-    rb((.12, .16, .03), (.42, 0, 1.67), GR, p, lv=1)
+        seg(H + Vector((-.04, s*.1, -.04)), P + Vector((.02, s*.17, .18)), .045, GR, p)
+        seg(H + Vector((-.06, s*.1, -.16)), P + Vector((.08, s*.17, -.02)), .04, GR, p)
+        seg(P + Vector((.02, s*.17, .18)), Vector((-.98, s*.1, 1.38)), .03, GR, p)        # subframe
+        bar(P + Vector((0, s*.17, 0)), B + Vector((0, s*.17, 0)), .07, .13, MT if s < 0 else GR, p)
+        cyl(.03, .1, (-.3, s*.3, .8), rot=X, m=MT, p=p, n=12)
+        bar((-.12, s*.2, .86), (-.42, s*.27, .8), .03, .05, MT, p, lv=1)
+    seg(Vector((-.34, 0, .78)), Vector((-.2, 0, 1.25)), .05, GR, p)
+    # engine block, head, sump
+    rb((.62, .36, .42), (.24, 0, .7), GR, p, lv=2)
+    rb((.34, .38, .32), (.52, 0, 1.02), GR, p, lv=2, rot=(0, -.35, 0))
+    for k in range(4): rb((.04, .4, .26), (.42 + k*.07, 0, 1.0 + k*.03), GR, p, lv=1, rot=(0, -.35, 0))
+    rb((.36, .3, .12), (.18, 0, .46), MT, p, lv=2)
+    cyl(.12, .04, (.1, -.2, .66), rot=X, m=MT, p=p, n=24)                                    # clutch cover
+    # exhaust
+    curve_obj('hdr', [(.66, -.08, .9), (.74, -.12, .6), (.6, -.16, .38), (.2, -.2, .34), (-.08, -.24, .4)], [1]*5, .032, MT, p)
+    seg(Vector((-.08, -.25, .4)), Vector((-.52, -.27, .6)), .095, GR, p, n=28)
+    seg(Vector((-.52, -.27, .6)), Vector((-.58, -.28, .63)), .07, MT, p, n=24)
+    # fairing: upper nose, side panels, belly pan
+    nose = [(1.64, 1.25), (1.5, 1.14), (1.2, 1.09), (.94, .99), (.76, .76), (.62, .7), (.48, .9), (.44, 1.2),
+            (.58, 1.36), (.78, 1.46), (1.06, 1.48), (1.36, 1.4), (1.56, 1.32)]
+    profile_solid2(nose, lambda x, z: max(.09, .27 - .18*max(0, x - .9)/.74), BL, p, lv=1, name='nose', ins=(.04, .04))
+    side = [(.96, .98), (.7, .64), (.56, .4), (.08, .38), (.0, .52), (.24, .62), (.5, .72), (.7, .86)]
     for s in (-1, 1):
-        seg((.76, s*.1, 1.58), (.72, s*.34, 1.55), .02, MT, p)
-        seg((.72, s*.28, 1.55), (.71, s*.41, 1.54), .032, BK, p)
-    # seat + tail
-    rb((.6, .4, .1), (-.3, 0, 1.49), BK, p, lv=2, rot=(0, .08, 0))
-    tail = [(.02, 1.44), (-.5, 1.52), (-.95, 1.62), (-1.3, 1.71), (-1.28, 1.6), (-.95, 1.48), (-.5, 1.34), (-.02, 1.3)]
-    profile_solid2(tail, lambda x, z: max(.08, .28 - .2*max(0, -x)/1.3), BL, p, name='tail')
-    rb((.3, .2, .06), (-.8, 0, 1.62), BK, p, lv=2, rot=(0, .3, 0))
-    sphere(.04, (-1.3, 0, 1.66), scale=(.5, 2.2, .6), m=RD, p=p)
-    bar((-1.02, 0, 1.52), (-1.3, 0, 1.3), .03, .16, GR, p)
-    rb((.02, .22, .14), (-1.32, 0, 1.27), WH, p, lv=1, rot=(0, -.2, 0))
+        profile_solid2(side, lambda x, z: .03, BL, p, lv=1, name='side', ins=(.02,)).location.y = s*.29
+        tb((.6, .02, .06), (.5, s*.315, .56), WH, p, fz=.5, dz=.2, lv=1, cuts=1)
+        tb((.42, .02, .035), (.34, s*.315, .46), BLD, p, fz=.6, dz=.1, lv=1, cuts=1)
+    # face: twin lamps, intake, screen, mirrors
     for s in (-1, 1):
-        seg((-1.2, s*.06, 1.44), (-1.25, s*.15, 1.44), .01, GR, p)
-        sphere(.026, (-1.27, s*.16, 1.44), scale=(1.5, .8, .8), m=mat('accent_amber', '#ff9f0a', .3, emit=1.5), p=p)
+        sphere(.09, (1.58, s*.085, 1.23), scale=(.55, .75, .3), m=GLS, p=p)
+        rb((.03, .14, .02), (1.62, s*.085, 1.26), LT, p, lv=1, rot=(0, .6, s*.25))
+        seg((1.0, s*.28, 1.42), (1.03, s*.38, 1.5), .012, GR, p)
+        sphere(.04, (1.04, s*.4, 1.52), scale=(1.4, .6, .75), m=GR, p=p)
+    sphere(.07, (1.6, 0, 1.17), scale=(.5, .9, .4), m=GR, p=p)
+    scr = tb((.44, .34, .035), (.98, 0, 1.62), SCR, p, by=.6, rot=(0, .55, 0), lv=2, cuts=2)
+    # tank, bars
+    tank = [(.8, 1.4), (.66, 1.62), (.36, 1.7), (.06, 1.58), (-.02, 1.38), (.3, 1.3), (.6, 1.3)]
+    profile_solid2(tank, lambda x, z: .22 + .08*min(1, max(0, (x + .02)/.5)), BL, p, name='tank')
+    for s in (-1, 1):
+        tb((.34, .02, .16), (.24, s*.29, 1.44), GR, p, fz=.7, lv=1, cuts=1)
+        seg((.8, s*.1, 1.58), (.74, s*.33, 1.55), .02, MT, p)
+        seg((.74, s*.27, 1.55), (.72, s*.4, 1.54), .032, BK, p)
+    # seats, tail, lights
+    rb((.56, .38, .09), (-.28, 0, 1.47), BK, p, lv=2, rot=(0, .1, 0))
+    tail = [(.02, 1.42), (-.5, 1.5), (-.9, 1.6), (-1.22, 1.7), (-1.2, 1.6), (-.9, 1.46), (-.5, 1.3), (-.02, 1.26)]
+    profile_solid2(tail, lambda x, z: max(.07, .27 - .2*max(0, -x)/1.2), BL, p, name='tail')
+    for s in (-1, 1):
+        profile_solid2([(-.1, 1.3), (-.6, 1.36), (-.6, 1.16), (-.1, 1.0)], lambda x, z: .02, GR, p, lv=1, name='cover', ins=(.02,)).location.y = s*.2
+    rb((.3, .2, .05), (-.76, 0, 1.6), BK, p, lv=2, rot=(0, .3, 0))
+    sphere(.04, (-1.22, 0, 1.65), scale=(.5, 2, .55), m=RD, p=p)
+    bar((-.98, 0, 1.48), (-1.24, 0, 1.24), .03, .14, GR, p)
+    rb((.02, .2, .13), (-1.26, 0, 1.2), WH, p, lv=1, rot=(0, -.2, 0))
+    for s in (-1, 1):
+        seg((-1.12, s*.05, 1.4), (-1.16, s*.14, 1.4), .01, GR, p)
+        sphere(.024, (-1.18, s*.15, 1.4), scale=(1.5, .8, .8), m=AMB, p=p)
+    # rear hugger + chain guard
+    arc_band(B, .63, .03, 60, 150, 2.0, GR, p)
+    bar(P + Vector((-.1, .25, .08)), B + Vector((.3, .25, .18)), .02, .08, GR, p, lv=1)
     return p
+
 
 def fix_wheels(p):
     # wheels were made around the X axis; turn each wheel part 90deg about Z around its own hub

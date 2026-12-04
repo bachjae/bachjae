@@ -193,6 +193,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .p-art .a{fill:var(--accent)}
 .p-art .a-s{fill:none;stroke:var(--accent);stroke-linecap:round}
 .p-art .bg{fill:var(--card-2)}
+.p-art .hole{fill:var(--fg);opacity:.85}
 .p-art .stn circle{fill:var(--bg);stroke:var(--fg);stroke-width:3}
 .p-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--fg-2)}
 .p-num{color:var(--accent)}
@@ -214,7 +215,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .h-view:active{cursor:grabbing}
 .poster{position:absolute;pointer-events:none;user-select:none;object-fit:contain}
 .hero-view .poster{bottom:0;right:8%;height:min(80%,800px);width:auto;max-width:94%;object-position:bottom}
-.h-view .poster{left:10%;top:8%;width:80%;height:58%}
+.h-view .poster{left:7%;top:7%;width:86%;height:64%}
 .no-gl .h-view{cursor:default}.no-gl .spin-hint{visibility:hidden}
 [data-theme="signal"] .poster{filter:grayscale(1) contrast(1.25) brightness(1.05)}
 .h-txt{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 20px;z-index:5;pointer-events:none}
@@ -226,7 +227,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 [data-theme="signal"] .h-txt h3{letter-spacing:.02em}
 [data-theme="signal"] .hobby::before{content:"";position:absolute;left:14px;top:14px;width:10px;height:10px;border-left:1px solid var(--fg-2);border-top:1px solid var(--fg-2)}
 [data-theme="signal"] .hobby::after{content:"";position:absolute;right:14px;top:14px;width:10px;height:10px;border-right:1px solid var(--fg-2);border-top:1px solid var(--fg-2)}
-@media (max-width:900px){.h-view .poster{top:6%;height:52%}.hero-view .poster{right:auto;left:50%;transform:translateX(-50%);height:100%}.hobbies{grid-template-columns:repeat(2,minmax(0,1fr))}.h-txt{padding:12px 14px 14px}.h-txt p{font-size:13px;line-height:1.4}}
+@media (max-width:900px){.h-view .poster{top:6%;height:56%}.hero-view .poster{right:auto;left:50%;transform:translateX(-50%);height:100%}.hobbies{grid-template-columns:repeat(2,minmax(0,1fr))}.h-txt{padding:12px 14px 14px}.h-txt p{font-size:13px;line-height:1.4}}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
