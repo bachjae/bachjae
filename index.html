@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jae · Jack of all trades</title>
+<meta name="description" content="Jae: co-founder and COO of Broduction Studio in Lincoln, Nebraska. I build apps, ride, fly drones, play guzheng and lion dance.">
+<meta property="og:title" content="Jae · Jack of all trades">
+<meta property="og:description" content="Operator, builder, rider, musician. Lincoln, Nebraska.">
+<meta name="theme-color" content="#f2ede3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="modulepreload" href="assets/js/main.js">
+<link rel="preload" href="assets/models/jae.glb" as="fetch" crossorigin>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg class="sr" aria-hidden="true"><filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0"/></filter></svg>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Jae, home">
+    <span class="seal" aria-hidden="true"><span>樣樣</span><span>通</span></span>
+    <span class="brand-name">Jae</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#work">Work</a><a href="#play">Play</a><a href="#about">About</a>
+  </nav>
+  <a class="pill pill-sm" href="https://instagram.com/bachjae" target="_blank" rel="noopener">@bachjae<i class="arrow" aria-hidden="true"></i></a>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-card">
+      <div class="ink-scene" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <p class="hero-kicker reveal"><span class="dot"></span>Lincoln, Nebraska</p>
+      <h1 id="hero-title" class="hero-title reveal">
+        <span class="t-line"><span class="t-word">Jack of</span></span>
+        <span class="t-line"><span class="t-word">all trades<span class="t-dot">.</span></span></span>
+      </h1>
+      <div class="hanzi" aria-hidden="true">樣樣通</div>
+      <div class="hero-view" data-view="hero" role="img" aria-label="A 3D cartoon of Jae: silver hair, black glasses, denim jacket over a white tee"></div>
+      <div class="hero-side reveal">
+        <p class="hero-lede">I'm Jae. I run operations at <b>Broduction Studio</b>, build apps on the side, and pick up a new craft every season.</p>
+        <div class="cta">
+          <a class="pill pill-solid" href="#work">See my work<i class="arrow" aria-hidden="true"></i></a>
+          <a class="pill" href="#play">What I do for fun</a>
+        </div>
+      </div>
+      <ol class="hero-roles" aria-label="What I do">
+        <li><span>01</span>Operations</li>
+        <li><span>02</span>Apps</li>
+        <li><span>03</span>Film</li>
+        <li><span>04</span>Music</li>
+      </ol>
+      <div class="sig-stats" aria-hidden="true">
+        <div><b>04</b><span>Things shipped</span></div>
+        <div><b>09</b><span>Obsessions</span></div>
+        <div><b>01</b><span>Yamaha R3</span></div>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-label="Roles">
+    <div class="marquee-track">
+      <span>Operator</span><i></i><span>Builder</span><i></i><span>Rider</span><i></i><span>Drone pilot</span><i></i><span>Guzheng</span><i></i><span>Lion dancer</span><i></i><span>Lifter</span><i></i><span>Filmmaker</span><i></i>
+      <span aria-hidden="true">Operator</span><i></i><span aria-hidden="true">Builder</span><i></i><span aria-hidden="true">Rider</span><i></i><span aria-hidden="true">Drone pilot</span><i></i><span aria-hidden="true">Guzheng</span><i></i><span aria-hidden="true">Lion dancer</span><i></i><span aria-hidden="true">Lifter</span><i></i><span aria-hidden="true">Filmmaker</span><i></i>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="section work" aria-labelledby="work-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><span class="stamp" aria-hidden="true">作</span>Selected work</p>
+      <h2 id="work-title" class="sec-title">Things I've built<br>and run.</h2>
+    </header>
+    <div class="projects">
+      <article class="project reveal" style="--i:0">
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect x="40" y="34" width="240" height="132" rx="10" class="s"/><rect x="40" y="34" width="240" height="132" rx="10" class="f1"/><path d="M40 60h240M40 140h240" class="s"/><g class="s">
+            <path d="M52 34v26M64 34v26M76 34v26M88 34v26M100 34v26M112 34v26M124 34v26M136 34v26M148 34v26M160 34v26M172 34v26M184 34v26M196 34v26M208 34v26M220 34v26M232 34v26M244 34v26M256 34v26M268 34v26M52 140v26M64 140v26M76 140v26M88 140v26M100 140v26M112 140v26M124 140v26M136 140v26M148 140v26M160 140v26M172 140v26M184 140v26M196 140v26M208 140v26M220 140v26M232 140v26M244 140v26M256 140v26M268 140v26"/></g><circle cx="160" cy="100" r="22" class="a"/><path d="M154 89l18 11-18 11z" class="bg"/></svg>
+        </div>
+        <div class="p-meta"><span class="p-num">01</span><span class="p-tag">Co-founder &amp; COO · since 2024</span></div>
+        <h3 class="p-title">Broduction Studio</h3>
+        <p class="p-copy">A video production and media studio in Lincoln, Nebraska. I run operations and built the studio's client portal.</p>
+      </article>
+      <article class="project reveal" style="--i:1">
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><rect x="118" y="20" width="84" height="160" rx="16" class="s f1"/><g class="a"><rect x="134" y="116" width="10" height="40" rx="3"/><rect x="149" y="100" width="10" height="56" rx="3"/><rect x="164" y="86" width="10" height="70" rx="3"/><rect x="179" y="64" width="10" height="92" rx="3"/></g><path d="M134 52h52M134 64h32" class="s"/><circle cx="185" cy="46" r="7" class="a"/></svg>
+        </div>
+        <div class="p-meta"><span class="p-num">02</span><span class="p-tag">Android app</span></div>
+        <h3 class="p-title">BuffUp</h3>
+        <p class="p-copy">A gamified workout tracker. Log sets, reps and weight, keep your streak alive and watch the numbers climb.</p>
+      </article>
+      <article class="project reveal" style="--i:2">
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><path d="M30 150 C 90 150, 90 60, 150 60 S 230 120, 290 50" class="s w3"/><path d="M40 60 H 140 C 170 60, 170 140, 200 140 H 290" class="a-s w3"/><g class="stn"><circle cx="150" cy="60" r="8"/><circle cx="90" cy="105" r="6"/><circle cx="200" cy="140" r="8"/><circle cx="240" cy="92" r="6"/><circle cx="60" cy="60" r="6"/></g></svg>
+        </div>
+        <div class="p-meta"><span class="p-num">03</span><span class="p-tag">Study app · in beta</span></div>
+        <h3 class="p-title">Linkly</h3>
+        <p class="p-copy">Visual lessons, a Socratic tutor and concept maps drawn as a metro map, so ideas connect like stations.</p>
+      </article>
+      <article class="project reveal" style="--i:3">
+        <div class="p-art" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><circle cx="196" cy="84" r="40" class="a"/><circle cx="214" cy="72" r="38" class="bg"/><g class="s"><path d="M30 170h260"/><path d="M50 170v-40h24v40M84 170v-62h30v62M124 170v-30h20v30M236 170v-50h28v50"/></g><g class="a"><circle cx="70" cy="40" r="2"/><circle cx="120" cy="28" r="2"/><circle cx="270" cy="34" r="2"/><circle cx="150" cy="56" r="1.6"/></g></svg>
+        </div>
+        <div class="p-meta"><span class="p-num">04</span><span class="p-tag">Event website</span></div>
+        <h3 class="p-title">Afterdark</h3>
+        <p class="p-copy">An events site for nights out, built on Vercel and Supabase. Line-ups, tickets and the details, in one place.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="section play" aria-labelledby="play-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow"><span class="stamp" aria-hidden="true">玩</span>Off the clock</p>
+      <h2 id="play-title" class="sec-title">Nine things I can't<br>stop doing.</h2>
+      <p class="sec-sub">Drag any of them to spin it.</p>
+    </header>
+    <ul class="hobbies">
+      <li class="hobby reveal"><div class="h-view" data-view="riding"></div><div class="h-txt"><span class="h-num">01</span><h3>Riding</h3><p>A blue 2023 Yamaha R3.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="drones"></div><div class="h-txt"><span class="h-num">02</span><h3>Drones</h3><p>Aerial shots, mostly at golden hour.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="guzheng"></div><div class="h-txt"><span class="h-num">03</span><h3>Guzheng</h3><p>Twenty-one strings, read in jianpu.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="lion_dance"></div><div class="h-txt"><span class="h-num">04</span><h3>Lion dancing</h3><p>Drums, cymbals and a lot of legs.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="tennis"></div><div class="h-txt"><span class="h-num">05</span><h3>Tennis</h3><p>Chasing a cleaner backhand.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="lifting"></div><div class="h-txt"><span class="h-num">06</span><h3>Lifting</h3><p>Most days, before anything else.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="film"></div><div class="h-txt"><span class="h-num">07</span><h3>Film</h3><p>Behind the camera, at work and off it.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="travel"></div><div class="h-txt"><span class="h-num">08</span><h3>Travel</h3><p>Anywhere I haven't been yet.</p></div></li>
+      <li class="hobby reveal"><div class="h-view" data-view="neuroscience"></div><div class="h-txt"><span class="h-num">09</span><h3>Neuroscience</h3><p>How we learn, and how to learn faster.</p></div></li>
+    </ul>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about" aria-labelledby="about-title">
+    <div class="about-grid">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="stamp" aria-hidden="true">我</span>About</p>
+        <h2 id="about-title" class="sec-title">樣樣通, roughly:<br><em>good at many things.</em></h2>
+      </header>
+      <div class="about-body reveal">
+        <p>I'm an operator first. At Broduction Studio I keep shoots, clients and money moving, and I write the software that makes that easier.</p>
+        <p>Outside work I collect crafts. I ride, fly, lift, play guzheng and dance under a lion head. I also run <b>JOAT</b>, a small label named after the idea that you can be a jack of all trades and still be good at them.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Lincoln, Nebraska</dd></div>
+          <div><dt>Day job</dt><dd>COO, Broduction Studio</dd></div>
+          <div><dt>Building</dt><dd>BuffUp, Linkly</dd></div>
+          <div><dt>Riding</dt><dd>Yamaha R3</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" aria-labelledby="contact-title">
+    <p class="eyebrow reveal"><span class="stamp" aria-hidden="true">信</span>Say hi</p>
+    <h2 id="contact-title" class="contact-title reveal"><a href="https://instagram.com/bachjae" target="_blank" rel="noopener">@bachjae<i class="arrow" aria-hidden="true"></i></a></h2>
+    <p class="contact-sub reveal">The fastest way to reach me is a DM on Instagram.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="yr">2026</span> Jae</span>
+  <span class="foot-seal" aria-hidden="true">樣樣通</span>
+  <span>Lincoln, NE</span>
+</footer>
+
+<div class="picker" role="group" aria-label="Preview a design direction">
+  <span class="picker-label">Direction</span>
+  <button type="button" data-set="ink" aria-pressed="true">Ink</button>
+  <button type="button" data-set="blaze" aria-pressed="false">Blaze</button>
+  <button type="button" data-set="signal" aria-pressed="false">Signal</button>
+</div>
+
+<script>
+  (function(){var m=location.hash.match(/v=(ink|blaze|signal)/);var t=m?m[1]:'ink';document.documentElement.dataset.theme=t;})();
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
