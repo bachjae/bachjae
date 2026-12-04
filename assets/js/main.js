@@ -83,6 +83,8 @@ const INK = { paper: new THREE.Color('#f2ede3'), ink: new THREE.Color('#161412')
 const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 function inkColor(name, c) {
   if (/lion_red|accent_red|accent_rec|accent_tail|skin_mouth|skin_cheek/.test(name)) return name.includes('cheek') ? new THREE.Color('#e8b7a4') : INK.red.clone();
+  if (/skin_brain2/.test(name)) return new THREE.Color('#c98d84');
+  if (/skin_brain/.test(name)) return new THREE.Color('#e3b0a5');
   if (/skin_face/.test(name)) return new THREE.Color('#f4e9da');
   if (/hair_shadow/.test(name)) return new THREE.Color('#aaa294');
   if (/hair_/.test(name)) return new THREE.Color('#d6cfc2');
@@ -256,9 +258,9 @@ if (renderer) {
   });
   loadGLB(modelURL('hobbies'), (g) => {
     const cfg = {
-      riding: { yaw: -.55, zoom: 1.06, elev: .22 }, drones: { yaw: .3, zoom: 1.06, elev: .5 }, guzheng: { yaw: -.5, zoom: 1.06, elev: .55 },
+      riding: { yaw: -.32, zoom: 1.06, elev: .16 }, drones: { yaw: .3, zoom: 1.06, elev: .5 }, guzheng: { yaw: -.5, zoom: 1.06, elev: .55 },
       lion_dance: { yaw: -.35, zoom: 1.06, elev: .18 }, tennis: { yaw: -.3, zoom: 1.06, elev: .15 }, lifting: { yaw: -.55, zoom: 1.06, elev: .4 },
-      film: { yaw: -.75, zoom: 1.06, elev: .25 }, travel: { yaw: -.9, zoom: 1.06, elev: .35 }, neuroscience: { yaw: -1.0, zoom: 1.06, elev: .3 },
+      film: { yaw: -.75, zoom: 1.06, elev: .25 }, travel: { yaw: -.9, zoom: 1.06, elev: .35 }, neuroscience: { yaw: -1.2, zoom: 1.06, elev: .25 },
     };
     document.querySelectorAll('.h-view').forEach((el) => {
       const key = el.dataset.view; const node = g.scene.getObjectByName(key); if (!node) return;

@@ -456,18 +456,46 @@ def plane():
 
 def brain():
     p = empty('neuroscience')
-    PK = mat('skin_brain', '#e89aa8', .5, sss=.3)
-    PK2 = mat('skin_brain2', '#e58fa1', .6)
+    PK = mat('skin_brain', '#ec9fae', .5, sss=.3)
+    PK2 = mat('skin_brain2', '#c9707f', .6)
+    rnd = random.Random(7)
+    parts = []
     for s in (-1, 1):
-        h = sphere(.62, (s*.26, 0, .95), scale=(.48, 1, .74), m=PK, p=p, seg=96, ring=64)
-        tx = bpy.data.textures.new('gyri', 'VORONOI'); tx.distance_metric = 'DISTANCE'; tx.color_mode = 'INTENSITY'; tx.noise_scale = .22; tx.noise_intensity = 1.0
-        tx.weight_1 = -1; tx.weight_2 = 1
-        d = h.modifiers.new('d', 'DISPLACE'); d.texture = tx; d.strength = .12; d.mid_level = 0
-        sub(h, 1)
+        C = Vector((s*.27, 0, .95)); Rr = Vector((.3, .62, .46))
+        sphere(1, C, scale=tuple(Rr), m=PK, p=p, seg=64, ring=40)
+        def surf(th, ph, lift=1.012):
+            n = Vector((math.sin(th)*math.cos(ph), math.sin(th)*math.sin(ph), math.cos(th)))
+            return C + Vector((n.x*Rr.x*s, n.y*Rr.y, n.z*Rr.z))*lift
+        # wavy, roughly parallel gyri lines, broken into segments
+        for bi, th0 in enumerate([.36, .58, .8, 1.02, 1.24, 1.46, 1.68, 1.9, 2.12]):
+            f1 = rnd.uniform(4.5, 6.5); f2 = rnd.uniform(9, 13); q1 = rnd.uniform(0, 6.3); q2 = rnd.uniform(0, 6.3)
+            cuts = sorted(rnd.uniform(-1.0, 1.0) for _ in range(2))
+            spans = [(-1.4, cuts[0] - .07), (cuts[0] + .07, cuts[1] - .07), (cuts[1] + .07, 1.4)]
+            for a0, a1 in spans:
+                if a1 - a0 < .2: continue
+                n = max(5, int((a1 - a0)*16)); pts = []
+                for i in range(n + 1):
+                    ph = a0 + (a1 - a0)*i/n
+                    th = th0 + .05*math.sin(f1*ph + q1) + .025*math.sin(f2*ph + q2)
+                    pts.append(tuple(surf(th, ph)))
+                parts.append(curve_obj('gy', pts, [1]*len(pts), .015, PK2, p, res=4))
     for s in (-1, 1):
-        t = sphere(.3, (s*.3, -.18, .62), scale=(.6, 1.3, .55), m=PK, p=p, seg=48, ring=24)
-    sphere(.34, (0, .5, .55), scale=(1.2, .7, .55), m=PK2, p=p, seg=48, ring=24)
-    cyl(.1, .4, (0, .3, .35), rot=(-.4, 0, 0), m=PK2, p=p, n=24)
+        T = Vector((s*.29, -.2, .64)); TR = Vector((.2, .38, .2))
+        sphere(1, T, scale=tuple(TR), m=PK, p=p, seg=40, ring=24)
+        for zz in (-.25, .25):
+            pts = []
+            for i in range(13):
+                ph = -1.2 + 2.4*i/12; th = math.pi/2 + zz + .08*math.sin(6*ph + s)
+                n = Vector((math.sin(th)*math.cos(ph), math.sin(th)*math.sin(ph), math.cos(th)))
+                pts.append(tuple(T + Vector((n.x*TR.x*s, n.y*TR.y, n.z*TR.z))*1.015))
+            curve_obj('tg', pts, [1]*13, .013, PK2, p, res=4)
+    # longitudinal fissure: the hemispheres just touch; cerebellum with folia, stem
+    cb = Vector((0, .5, .58))
+    sphere(1, cb, scale=(.4, .24, .2), m=PK, p=p, seg=48, ring=24)
+    for k in range(5):
+        z = -.13 + k*.065; r = math.sqrt(max(.0, 1 - (z/.2)**2))
+        o = torus(.4*r + .004, .012, cb + Vector((0, 0, z)), m=PK2, p=p, maj=48, mn=6); o.scale = (1, .6, 1)
+    cyl(.09, .42, (0, .32, .38), rot=(-.45, 0, 0), m=PK, p=p, n=24)
     return p
 
 CAMDIR = {'riding': (.25, -1.0, .3), 'neuroscience': (1.0, -.55, .35), 'guzheng': (.3, -1.0, .6)}
