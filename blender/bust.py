@@ -67,8 +67,12 @@ def build():
         for v in bm.verts:
             t = (v.co.z + hz)/(2*hz)
             k = 1 - (1-top_scale)*max(0, t-.55)/.45
+            k *= 1 - .07*max(0, .35 - t)/.35          # a little waist
             v.co.x *= k
             if t > .8: v.co.y *= 1 - .15*(t-.8)/.2
+            if t > .55:                                # sloped shoulders, not a box
+                xn = min(1, abs(v.co.x)/(size[0]/2*top_scale))
+                v.co.z -= .5*((t - .55)/.45)*xn**2.4
         bm.to_mesh(o.data); bm.free()
         sub(o, 2); apply_mod(o)
         for pl in o.data.polygons: pl.use_smooth = True
@@ -122,11 +126,11 @@ def build():
         bp, bn = surf(cx, 1.42, .12)
         sphere(.05, tuple(bp), scale=(1, .5, 1), m=MT, p=root)
         # arm hanging, slightly angled out
-        sh = Vector((s*1.08, .12, 1.5)); el = Vector((s*1.36, .2, -.3))
-        a = cyl(.42, (el-sh).length, (sh+el)/2, m=DN, p=root, n=40, r2=.38); point_to(a, el-sh)
-        sphere(.42, tuple(sh), m=DN, p=root, seg=40, ring=20)
-        sphere(.38, tuple(el), m=DN, p=root, seg=40, ring=20)
-        rg = torus(.39, .03, tuple(el + (sh-el).normalized()*.05), m=ST, p=root, maj=40, mn=8); point_to(rg, el-sh)
+        sh = Vector((s*1.0, .14, 1.38)); el = Vector((s*1.18, .2, -.02))
+        a = cyl(.37, (el-sh).length, (sh+el)/2, m=DN, p=root, n=40, r2=.33); point_to(a, el-sh)
+        sphere(.37, tuple(sh), scale=(1, 1, .9), m=DN, p=root, seg=40, ring=20)
+        sphere(.33, tuple(el), m=DN, p=root, seg=40, ring=20)
+        rg = torus(.34, .028, tuple(el + (sh-el).normalized()*.05), m=ST, p=root, maj=40, mn=8); point_to(rg, el-sh)
     # rolled collar around the neck
     cp = []
     for k in range(13):
