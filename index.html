@@ -191,7 +191,23 @@ setInterval(function(){var g=document.getElementById('gl');out('tick gl='+(g?g.w
 </div>
 
 <script>
-  (function(){var m=location.hash.match(/v=(ink|blaze|signal)/);var t=m?m[1]:'ink';document.documentElement.dataset.theme=t;})();
+  (function(){
+    var root=document.documentElement, m=location.hash.match(/v=(ink|blaze|signal)/);
+    root.dataset.theme=m?m[1]:'ink';
+    // Blender-rendered stills show at once in every 3D slot; main.js fades each out once its live view draws.
+    var src=function(k){return 'assets/img/poster/'+(root.dataset.theme==='ink'?'ink':'blaze')+'_'+(k==='hero'?'jae':k)+'.webp';};
+    var gl=null;try{var c=document.createElement('canvas');gl=c.getContext('webgl2')||c.getContext('webgl');var x=gl&&gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){}
+    if(!gl)root.classList.add('no-gl');
+    document.querySelectorAll('[data-view]').forEach(function(el){var i=new Image();i.className='poster';i.alt='';i.decoding='async';i.loading=el.dataset.view==='hero'?'eager':'lazy';i.src=src(el.dataset.view);el.appendChild(i);});
+    var meta=document.querySelector('meta[name="theme-color"]'), btns=document.querySelectorAll('.picker button');
+    var sync=function(){btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===root.dataset.theme));});if(meta)meta.content=getComputedStyle(root).getPropertyValue('--bg').trim();};
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      root.dataset.theme=b.dataset.set;history.replaceState(null,'','#v='+b.dataset.set);sync();
+      document.querySelectorAll('.poster').forEach(function(i){i.src=src(i.parentElement.dataset.view);});
+      root.dispatchEvent(new CustomEvent('themechange'));
+    });});
+    sync();
+  })();
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <script type="module" src="assets/js/page.js"></script>

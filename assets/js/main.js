@@ -15,17 +15,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 } catch (e) { console.error('renderer', e); canvas.remove(); }
-// No WebGL: show Blender-rendered stills in each 3D slot instead.
-const posterSrc = (k) => `assets/img/poster/${theme === 'ink' ? 'ink' : 'blaze'}_${k === 'hero' ? 'jae' : k}.webp`;
-// Stills show first everywhere; each fades out once its live 3D view has drawn.
-function mountPosters() {
-  document.querySelectorAll('[data-view]').forEach((el) => {
-    const img = new Image(); img.className = 'poster'; img.alt = ''; img.decoding = 'async';
-    img.loading = el.dataset.view === 'hero' ? 'eager' : 'lazy'; img.src = posterSrc(el.dataset.view); el.appendChild(img);
-  });
-}
-const swapPosters = () => document.querySelectorAll('.poster').forEach((img) => { img.src = posterSrc(img.parentElement.dataset.view); });
-mountPosters();
+// Stills and the theme picker are set up by the inline script in index.html, so they never wait on three.js.
 if (!renderer) root.classList.add('no-gl');
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.75 : 2));
@@ -271,16 +261,8 @@ if (renderer) {
   });
 }
 
-/* ───────── theme picker ───────── */
-document.querySelectorAll('.picker button').forEach((b) => b.addEventListener('click', () => {
-  theme = b.dataset.set; root.dataset.theme = theme;
-  document.querySelectorAll('.picker button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  history.replaceState(null, '', '#v=' + theme);
-  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
-  views.forEach(applyTheme); swapPosters();
-}));
-document.querySelectorAll('.picker button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.set === theme)));
-document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+/* ───────── theme ───────── */
+root.addEventListener('themechange', () => { theme = root.dataset.theme; views.forEach(applyTheme); });
 
 /* ───────── loop ───────── */
 const clock = new THREE.Clock();
