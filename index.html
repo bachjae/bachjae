@@ -14,6 +14,14 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="modulepreload" href="assets/js/main.js">
 <link rel="preload" href="assets/models/jae.glb" as="fetch" crossorigin>
+<script>
+(function(){if(!/[?&]debug/.test(location.search))return;var L=[];function out(m){L.push(String(m).slice(0,300));var e=document.getElementById('dbg');if(!e){e=document.createElement('pre');e.id='dbg';e.style.cssText='position:fixed;left:8px;bottom:70px;z-index:9999;max-width:90vw;max-height:40vh;overflow:auto;background:#000;color:#0f0;font:11px monospace;padding:8px;white-space:pre-wrap';(document.body||document.documentElement).appendChild(e);}e.textContent=L.join('\n');}
+addEventListener('error',function(e){out('ERR '+(e.message||e.target&&e.target.src||e.type)+' '+(e.filename||'')+':'+(e.lineno||''))},true);
+addEventListener('unhandledrejection',function(e){out('REJ '+(e.reason&&e.reason.stack||e.reason))});
+var ce=console.error,cw=console.warn;console.error=function(){out('CE '+[].map.call(arguments,function(a){return a&&a.stack||a}).join(' '));ce.apply(console,arguments)};console.warn=function(){out('CW '+[].join.call(arguments,' '));cw.apply(console,arguments)};
+var c=document.createElement('canvas');out('webgl2:'+!!c.getContext('webgl2')+' webgl:'+!!document.createElement('canvas').getContext('webgl'));
+setInterval(function(){var g=document.getElementById('gl');out('tick gl='+(g?g.width+'x'+g.height:'none')+' models='+(window.__models||'?'))},3000);})();
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",

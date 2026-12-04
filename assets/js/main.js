@@ -27,7 +27,7 @@ const canvas = document.getElementById('gl');
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-} catch (e) { canvas.remove(); }
+} catch (e) { console.error('renderer', e); canvas.remove(); }
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -254,7 +254,7 @@ if (renderer) {
     const obj = g.scene;
     hero = makeView(document.querySelector('[data-view="hero"]'), obj, { hero: true, fov: 26 });
     hero.head = obj.getObjectByName('head');
-    hero.intro = 0;
+    hero.intro = 0; window.__models = (window.__models||'') + 'jae ';
   });
   loadGLB(modelURL('hobbies'), (g) => {
     const cfg = {
@@ -267,6 +267,7 @@ if (renderer) {
       const obj = node.clone(true); obj.position.set(0, 0, 0);
       makeView(el, obj, { ...cfg[key], drag: true, spin: true });
     });
+    window.__models = (window.__models||'') + 'hobbies ';
   });
 }
 
