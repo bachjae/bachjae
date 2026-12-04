@@ -229,7 +229,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 [data-theme="signal"] .h-txt h3{letter-spacing:.02em}
 [data-theme="signal"] .hobby::before{content:"";position:absolute;left:14px;top:14px;width:10px;height:10px;border-left:1px solid var(--fg-2);border-top:1px solid var(--fg-2)}
 [data-theme="signal"] .hobby::after{content:"";position:absolute;right:14px;top:14px;width:10px;height:10px;border-right:1px solid var(--fg-2);border-top:1px solid var(--fg-2)}
-@media (max-width:900px){.h-view .poster{top:6%;height:56%}.hero-view .poster{right:auto;left:50%;transform:translateX(-50%);height:96%}.hobbies{grid-template-columns:repeat(2,minmax(0,1fr))}.h-txt{padding:12px 14px 14px}.h-txt p{font-size:13px;line-height:1.4}}
+@media (max-width:900px){.h-view .poster{top:6%;height:56%}.hero-view .poster{right:auto;left:50%;transform:translateX(-50%);height:96%}.hobbies{grid-template-columns:repeat(2,minmax(0,1fr))}.hobby:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:8/5}.h-txt{padding:12px 14px 14px}.h-txt p{font-size:13px;line-height:1.4}}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
