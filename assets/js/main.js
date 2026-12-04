@@ -3,24 +3,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
-import { inkScene } from './ink.js';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(hover: none)').matches;
 let theme = root.dataset.theme || 'ink';
-
-/* ───────── page chrome ───────── */
-const nav = document.querySelector('.nav');
-const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-requestAnimationFrame(() => setTimeout(() => root.classList.add('ready'), 120));
-
-const inkHost = document.querySelector('.ink-scene');
-inkHost.innerHTML = inkScene(7);
 
 /* ───────── renderer ───────── */
 const canvas = document.getElementById('gl');
