@@ -272,3 +272,4 @@ a:hover .arrow{transform:translate(2px,-2px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}.t-word{transform:none}
 }
+.poster{transition:opacity .7s var(--ease)}.gl-on>.poster{opacity:0}

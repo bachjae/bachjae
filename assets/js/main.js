@@ -17,15 +17,16 @@ try {
 } catch (e) { console.error('renderer', e); canvas.remove(); }
 // No WebGL: show Blender-rendered stills in each 3D slot instead.
 const posterSrc = (k) => `assets/img/poster/${theme === 'ink' ? 'ink' : 'blaze'}_${k === 'hero' ? 'jae' : k}.webp`;
+// Stills show first everywhere; each fades out once its live 3D view has drawn.
 function mountPosters() {
-  root.classList.add('no-gl');
   document.querySelectorAll('[data-view]').forEach((el) => {
     const img = new Image(); img.className = 'poster'; img.alt = ''; img.decoding = 'async';
     img.loading = el.dataset.view === 'hero' ? 'eager' : 'lazy'; img.src = posterSrc(el.dataset.view); el.appendChild(img);
   });
 }
 const swapPosters = () => document.querySelectorAll('.poster').forEach((img) => { img.src = posterSrc(img.parentElement.dataset.view); });
-if (!renderer) mountPosters();
+mountPosters();
+if (!renderer) root.classList.add('no-gl');
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, isTouch ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -105,7 +106,7 @@ function makeView(el, object, opts = {}) {
   };
   lights.key.position.set(-3, 5, 6); lights.rim.position.set(4, 3, -6); lights.fill.position.set(5, 0, 4);
   Object.values(lights).forEach((l) => scene.add(l));
-  const v = { el, scene, cam, pivot, object, lights, opts, visible: false, rect: null, yaw: opts.yaw || 0, yawV: 0, drag: null, t0: performance.now(), points: null, meshes: [] };
+  const v = { el, scene, cam, pivot, object, lights, opts, visible: false, rect: null, yaw: opts.yaw || 0, yawV: 0, drag: null, t0: performance.now(), points: null, meshes: [], frames: 0 };
   object.traverse((o) => { if (o.isMesh) { o.userData.orig = o.material; v.meshes.push(o); } });
   frame(v);
   applyTheme(v);
@@ -237,6 +238,11 @@ const ptr = { x: 0, y: 0, tx: 0, ty: 0, cx: -9, cy: -9 };
 addEventListener('pointermove', (e) => { ptr.tx = (e.clientX / innerWidth) * 2 - 1; ptr.ty = (e.clientY / innerHeight) * 2 - 1; ptr.cx = e.clientX; ptr.cy = e.clientY; }, { passive: true });
 
 /* ───────── load ───────── */
+// ?debug shows load status on the page, for checking devices without a console.
+const dbgEl = /debug/.test(location.search) ? Object.assign(document.body.appendChild(document.createElement('pre')), { style: 'position:fixed;left:8px;top:60px;z-index:99;font:11px monospace;background:#fff;color:#000;padding:6px;max-width:90vw;white-space:pre-wrap' }) : null;
+function dbg(m) { if (dbgEl) dbgEl.textContent += m + '\n'; }
+addEventListener('error', (e) => dbg('err ' + e.message));
+dbg('gl ' + (renderer ? renderer.getContext().getParameter(renderer.getContext().VERSION) : 'none'));
 let hero;
 // Loads a .glb, or a base64 .b64.txt copy where a host can't serve binary models.
 async function loadGLB(url, cb) {
@@ -244,8 +250,8 @@ async function loadGLB(url, cb) {
     const r = await fetch(url); let buf;
     if (url.endsWith('.txt')) { const b = atob((await r.text()).trim()); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); buf = u.buffer; }
     else buf = await r.arrayBuffer();
-    loader.parse(buf, '', cb, (e) => console.error(e));
-  } catch (e) { console.error(e); }
+    loader.parse(buf, '', cb, (e) => { console.error(e); dbg('parse ' + url + ': ' + e); });
+  } catch (e) { console.error(e); dbg('load ' + url + ': ' + e); }
 }
 const MODELS = document.documentElement.dataset.models || 'glb';
 const modelURL = (n) => MODELS === 'b64' ? `assets/models/${n}.b64.txt` : `assets/models/${n}.glb`;
@@ -254,7 +260,7 @@ if (renderer) {
     const obj = g.scene;
     hero = makeView(document.querySelector('[data-view="hero"]'), obj, { hero: true, fov: 26 });
     hero.head = obj.getObjectByName('head');
-    hero.intro = 0; window.__models = (window.__models||'') + 'jae ';
+    hero.intro = 0; dbg('jae ok');
   });
   loadGLB(modelURL('hobbies'), (g) => {
     const cfg = {
@@ -267,7 +273,7 @@ if (renderer) {
       const obj = node.clone(true); obj.position.set(0, 0, 0);
       makeView(el, obj, { ...cfg[key], drag: true, spin: true });
     });
-    window.__models = (window.__models||'') + 'hobbies ';
+    dbg('hobbies ok');
   });
 }
 
@@ -330,6 +336,7 @@ function tick() {
     outlineMat.uniforms.uRes.value.set(r.width, r.height);
     outlineMat.uniforms.uPx.value = v.opts.hero ? 1.8 : 1.4;
     renderer.render(v.scene, v.cam);
+    if (!v.live && ++v.frames > 3) { v.live = true; v.el.classList.add('gl-on'); }
   }
 }
 tick();
