@@ -28,7 +28,7 @@ I design and build websites, apps and the tools behind them, with Claude as my c
 <table>
   <tr>
     <td width="33%" valign="top">
-      <a href="https://github.com/bachjae/mindpost"><img src="assets/mindpost.png" alt="Mindpost: a study notebook on the water cycle with notes, practice, diagrams and talk tabs" width="100%" /></a>
+      <a href="https://github.com/bachjae/mindpost"><img src="assets/mindpost.png" alt="Mindpost: the home screen with a review dial showing 9 cards to review, flashcards, match and progress, and a water cycle notebook" width="100%" /></a>
       <br><br>
       🧠 <a href="https://github.com/bachjae/mindpost"><b>Mindpost</b></a>
       <br>
