@@ -42,7 +42,7 @@ I design and build websites, apps and the tools behind them, with Claude as my c
   <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
 </p>
 
-**🥢 Asian Skills**: my own set of 86 Claude agent skills for web design, app dev, social content and brand. Named by an Asian parent, held to an Asian standard. → [asian-skills/](./asian-skills)
+**🥢 Asian Skills**: my set of Claude agent skills for web design, app dev, social content and brand. Named by an Asian parent, held to an Asian standard. → [bachjae/asian-skills](https://github.com/bachjae/asian-skills)
 
 ---
 
