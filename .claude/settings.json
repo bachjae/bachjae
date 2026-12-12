@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "asian-skills": { "source": { "source": "github", "repo": "bachjae/asian-skills" } },
+    "caveman": { "source": { "source": "github", "repo": "JuliusBrussee/caveman" } },
+    "ponytail": { "source": { "source": "github", "repo": "DietrichGebert/ponytail" } },
+    "agricidaniel-claude-seo": { "source": { "source": "github", "repo": "AgriciDaniel/claude-seo" } }
+  },
+  "enabledPlugins": {
+    "asian-core@asian-skills": true,
+    "asian-web@asian-skills": true,
+    "asian-content@asian-skills": true,
+    "caveman@caveman": true,
+    "ponytail@ponytail": true,
+    "claude-seo@agricidaniel-claude-seo": true
+  }
+}
