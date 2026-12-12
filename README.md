@@ -57,6 +57,9 @@ I design and build websites, apps and the tools behind them, with Claude as my c
 ### 📫 Find me
 
 <p align="left">
+  <a href="https://bachjae-portfolio.vercel.app">
+    <img src="https://img.shields.io/badge/Website-14231C?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" />
+  </a>
   <a href="https://instagram.com/bach_jae">
     <img src="https://img.shields.io/badge/Instagram-@bach__jae-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram @bach_jae" />
   </a>
