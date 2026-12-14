@@ -70,7 +70,6 @@ I design and build websites, apps and the tools behind them, with Claude as my c
 
 <h3><sub><sup>06 ·</sup></sub> Find me</h3>
 
-<!-- Website hidden until the portfolio is done: **[Website ↗](https://bachjae-portfolio.vercel.app)** &nbsp;·&nbsp; -->
-**[Instagram @bach_jae ↗](https://instagram.com/bach_jae)**
+**[Website ↗](https://bachjae-portfolio.vercel.app)** &nbsp;·&nbsp; **[Instagram @bach_jae ↗](https://instagram.com/bach_jae)**
 
 💬 Always down to talk web design, building with AI, or shipping side projects.
