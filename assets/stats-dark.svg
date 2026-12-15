@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,650 contributions, 11-day current streak, 13-day longest streak">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,773 contributions, 14-day current streak, 14-day longest streak">
 <rect width="840" height="355" rx="16" fill="#14231C" />
 <text x="32" y="46" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#EAF2EC">The last 12 months</text>
-<text x="808" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#9AAEA3">1,650 contributions</text>
+<text x="808" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#9AAEA3">1,773 contributions</text>
 <rect x="51" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2025-12-14: 0</title></rect>
 <rect x="51" y="94" width="11" height="11" rx="2.5" fill="#1F3329"><title>2025-12-15: 0</title></rect>
 <rect x="51" y="108" width="11" height="11" rx="2.5" fill="#1F3329"><title>2025-12-16: 0</title></rect>
@@ -230,7 +230,7 @@
 <rect x="485" y="94" width="11" height="11" rx="2.5" fill="#E3A82B"><title>2026-07-20: 75</title></rect>
 <rect x="485" y="108" width="11" height="11" rx="2.5" fill="#E3A82B"><title>2026-07-21: 64</title></rect>
 <rect x="485" y="122" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-07-22: 0</title></rect>
-<rect x="485" y="136" width="11" height="11" rx="2.5" fill="#7FC39C"><title>2026-07-23: 26</title></rect>
+<rect x="485" y="136" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-07-23: 26</title></rect>
 <rect x="485" y="150" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-07-24: 19</title></rect>
 <rect x="485" y="164" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-07-25: 0</title></rect>
 <rect x="499" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-07-26: 0</title></rect>
@@ -251,14 +251,14 @@
 <rect x="527" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-08-09: 0</title></rect>
 <rect x="527" y="94" width="11" height="11" rx="2.5" fill="#E3A82B"><title>2026-08-10: 41</title></rect>
 <rect x="527" y="108" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-08-11: 20</title></rect>
-<rect x="527" y="122" width="11" height="11" rx="2.5" fill="#7FC39C"><title>2026-08-12: 26</title></rect>
+<rect x="527" y="122" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-08-12: 26</title></rect>
 <rect x="527" y="136" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-08-13: 23</title></rect>
 <rect x="527" y="150" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-08-14: 24</title></rect>
 <rect x="527" y="164" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-08-15: 11</title></rect>
 <rect x="541" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-08-16: 0</title></rect>
 <rect x="541" y="94" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-08-17: 5</title></rect>
 <rect x="541" y="108" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-08-18: 20</title></rect>
-<rect x="541" y="122" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-08-19: 13</title></rect>
+<rect x="541" y="122" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-08-19: 13</title></rect>
 <rect x="541" y="136" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-08-20: 17</title></rect>
 <rect x="541" y="150" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-08-21: 9</title></rect>
 <rect x="541" y="164" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-08-22: 7</title></rect>
@@ -352,7 +352,7 @@
 <rect x="723" y="80" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-11-15: 1</title></rect>
 <rect x="723" y="94" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-11-16: 1</title></rect>
 <rect x="723" y="108" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-11-17: 9</title></rect>
-<rect x="723" y="122" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-11-18: 13</title></rect>
+<rect x="723" y="122" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-11-18: 13</title></rect>
 <rect x="723" y="136" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-11-19: 22</title></rect>
 <rect x="723" y="150" width="11" height="11" rx="2.5" fill="#7FC39C"><title>2026-11-20: 30</title></rect>
 <rect x="723" y="164" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-11-21: 9</title></rect>
@@ -369,21 +369,23 @@
 <rect x="751" y="122" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-02: 6</title></rect>
 <rect x="751" y="136" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-03: 8</title></rect>
 <rect x="751" y="150" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-12-04: 16</title></rect>
-<rect x="751" y="164" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-12-05: 13</title></rect>
+<rect x="751" y="164" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-05: 13</title></rect>
 <rect x="765" y="80" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-06: 1</title></rect>
 <rect x="765" y="94" width="11" height="11" rx="2.5" fill="#7FC39C"><title>2026-12-07: 32</title></rect>
 <rect x="765" y="108" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-08: 7</title></rect>
 <rect x="765" y="122" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-09: 7</title></rect>
 <rect x="765" y="136" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-10: 12</title></rect>
 <rect x="765" y="150" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-12-11: 16</title></rect>
-<rect x="765" y="164" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-12-12: 20</title></rect>
-<rect x="779" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-12-13: 0</title></rect>
+<rect x="765" y="164" width="11" height="11" rx="2.5" fill="#E3A82B"><title>2026-12-12: 52</title></rect>
+<rect x="779" y="80" width="11" height="11" rx="2.5" fill="#E3A82B"><title>2026-12-13: 53</title></rect>
+<rect x="779" y="94" width="11" height="11" rx="2.5" fill="#7FC39C"><title>2026-12-14: 34</title></rect>
+<rect x="779" y="108" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-15: 4</title></rect>
 <line x1="32" y1="200" x2="808" y2="200" stroke="#2F4A3D" />
-<text x="32" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">1,650</text>
+<text x="32" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">1,773</text>
 <text x="32" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">contributions since Aug 2025</text>
-<text x="226" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#E3A82B">11</text>
+<text x="226" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#E3A82B">14</text>
 <text x="226" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">day current streak</text>
-<text x="420" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">13</text>
+<text x="420" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">14</text>
 <text x="420" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">day longest streak</text>
 <text x="614" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">12</text>
 <text x="614" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">public repos</text>
