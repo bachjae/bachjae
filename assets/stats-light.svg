@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,786 contributions, 16-day current streak, 16-day longest streak">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,825 contributions, 16-day current streak, 16-day longest streak">
 <rect width="840" height="355" rx="16" fill="#EAF2EC" />
 <text x="32" y="46" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#14231C">The last 12 months</text>
-<text x="808" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#4C5E54">1,786 contributions</text>
+<text x="808" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#4C5E54">1,825 contributions</text>
 <rect x="51" y="80" width="11" height="11" rx="2.5" fill="#D3E2D8"><title>2025-12-14: 0</title></rect>
 <rect x="51" y="94" width="11" height="11" rx="2.5" fill="#D3E2D8"><title>2025-12-15: 0</title></rect>
 <rect x="51" y="108" width="11" height="11" rx="2.5" fill="#D3E2D8"><title>2025-12-16: 0</title></rect>
@@ -380,10 +380,11 @@
 <rect x="779" y="80" width="11" height="11" rx="2.5" fill="#14231C"><title>2026-12-13: 53</title></rect>
 <rect x="779" y="94" width="11" height="11" rx="2.5" fill="#2F7D5B"><title>2026-12-14: 34</title></rect>
 <rect x="779" y="108" width="11" height="11" rx="2.5" fill="#A9CBB5"><title>2026-12-15: 9</title></rect>
-<rect x="779" y="122" width="11" height="11" rx="2.5" fill="#A9CBB5"><title>2026-12-16: 6</title></rect>
-<rect x="779" y="136" width="11" height="11" rx="2.5" fill="#A9CBB5"><title>2026-12-17: 2</title></rect>
+<rect x="779" y="122" width="11" height="11" rx="2.5" fill="#14231C"><title>2026-12-16: 41</title></rect>
+<rect x="779" y="136" width="11" height="11" rx="2.5" fill="#A9CBB5"><title>2026-12-17: 6</title></rect>
+<rect x="779" y="150" width="11" height="11" rx="2.5" fill="#D3E2D8"><title>2026-12-18: 0</title></rect>
 <line x1="32" y1="200" x2="808" y2="200" stroke="#C5D4CA" />
-<text x="32" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#14231C">1,786</text>
+<text x="32" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#14231C">1,825</text>
 <text x="32" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#4C5E54">contributions since Aug 2025</text>
 <text x="226" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#C8322B">16</text>
 <text x="226" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#4C5E54">day current streak</text>
