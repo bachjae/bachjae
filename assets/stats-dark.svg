@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,849 contributions, 18-day current streak, 18-day longest streak">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,849 contributions, 0-day current streak, 18-day longest streak">
 <rect width="840" height="355" rx="16" fill="#14231C" />
 <text x="32" y="46" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#EAF2EC">The last 12 months</text>
 <text x="808" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#9AAEA3">1,849 contributions</text>
@@ -379,10 +379,11 @@
 <rect x="765" y="150" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-18: 9</title></rect>
 <rect x="765" y="164" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-19: 13</title></rect>
 <rect x="779" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-12-20: 0</title></rect>
+<rect x="779" y="94" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-12-21: 0</title></rect>
 <line x1="32" y1="200" x2="808" y2="200" stroke="#2F4A3D" />
 <text x="32" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">1,849</text>
 <text x="32" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">contributions since Aug 2025</text>
-<text x="226" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#E3A82B">18</text>
+<text x="226" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">0</text>
 <text x="226" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">day current streak</text>
 <text x="420" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">18</text>
 <text x="420" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">day longest streak</text>
