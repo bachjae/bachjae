@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,849 contributions, 0-day current streak, 18-day longest streak">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-label="1,874 contributions, 21-day current streak, 21-day longest streak">
 <rect width="840" height="355" rx="16" fill="#14231C" />
 <text x="32" y="46" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#EAF2EC">The last 12 months</text>
-<text x="808" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#9AAEA3">1,849 contributions</text>
+<text x="808" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="14" fill="#9AAEA3">1,874 contributions</text>
 <rect x="51" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2025-12-21: 0</title></rect>
 <rect x="51" y="94" width="11" height="11" rx="2.5" fill="#1F3329"><title>2025-12-22: 0</title></rect>
 <rect x="51" y="108" width="11" height="11" rx="2.5" fill="#1F3329"><title>2025-12-23: 0</title></rect>
@@ -378,33 +378,34 @@
 <rect x="765" y="136" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-17: 8</title></rect>
 <rect x="765" y="150" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-18: 9</title></rect>
 <rect x="765" y="164" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-19: 13</title></rect>
-<rect x="779" y="80" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-12-20: 0</title></rect>
-<rect x="779" y="94" width="11" height="11" rx="2.5" fill="#1F3329"><title>2026-12-21: 0</title></rect>
+<rect x="779" y="80" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-20: 1</title></rect>
+<rect x="779" y="94" width="11" height="11" rx="2.5" fill="#3F8A65"><title>2026-12-21: 20</title></rect>
+<rect x="779" y="108" width="11" height="11" rx="2.5" fill="#2D5A44"><title>2026-12-22: 4</title></rect>
 <line x1="32" y1="200" x2="808" y2="200" stroke="#2F4A3D" />
-<text x="32" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">1,849</text>
+<text x="32" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">1,874</text>
 <text x="32" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">contributions since Aug 2025</text>
-<text x="226" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">0</text>
+<text x="226" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#E3A82B">21</text>
 <text x="226" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">day current streak</text>
-<text x="420" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">18</text>
+<text x="420" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">21</text>
 <text x="420" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">day longest streak</text>
 <text x="614" y="242" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#EAF2EC">12</text>
 <text x="614" y="264" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#9AAEA3">public repos</text>
 <clipPath id="bar"><rect x="32" y="296" width="776" height="8" rx="4" /></clipPath>
 <g clip-path="url(#bar)">
-<rect x="32.0" y="296" width="227.6" height="8" fill="#EAF2EC" />
-<rect x="259.1" y="296" width="195.5" height="8" fill="#3F8A65" />
-<rect x="454.1" y="296" width="177.7" height="8" fill="#C8322B" />
-<rect x="631.3" y="296" width="94.6" height="8" fill="#E3A82B" />
-<rect x="725.4" y="296" width="83.1" height="8" fill="#6F8579" />
+<rect x="32.0" y="296" width="216.7" height="8" fill="#EAF2EC" />
+<rect x="248.2" y="296" width="183.8" height="8" fill="#3F8A65" />
+<rect x="431.4" y="296" width="167.0" height="8" fill="#C8322B" />
+<rect x="597.9" y="296" width="132.9" height="8" fill="#E3A82B" />
+<rect x="730.4" y="296" width="78.1" height="8" fill="#6F8579" />
 </g>
 <circle cx="36" cy="323" r="4" fill="#EAF2EC" />
-<text x="45" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">JavaScript</tspan> <tspan fill="#9AAEA3">29%</tspan></text>
+<text x="45" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">JavaScript</tspan> <tspan fill="#9AAEA3">28%</tspan></text>
 <circle cx="171.8" cy="323" r="4" fill="#3F8A65" />
-<text x="180.8" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">TypeScript</tspan> <tspan fill="#9AAEA3">25%</tspan></text>
+<text x="180.8" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">TypeScript</tspan> <tspan fill="#9AAEA3">24%</tspan></text>
 <circle cx="307.6" cy="323" r="4" fill="#C8322B" />
-<text x="316.6" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">Dart</tspan> <tspan fill="#9AAEA3">23%</tspan></text>
+<text x="316.6" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">Dart</tspan> <tspan fill="#9AAEA3">21%</tspan></text>
 <circle cx="400.20000000000005" cy="323" r="4" fill="#E3A82B" />
-<text x="409.20000000000005" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">Kotlin</tspan> <tspan fill="#9AAEA3">12%</tspan></text>
+<text x="409.20000000000005" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">Kotlin</tspan> <tspan fill="#9AAEA3">17%</tspan></text>
 <circle cx="507.20000000000005" cy="323" r="4" fill="#6F8579" />
-<text x="516.2" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">Python</tspan> <tspan fill="#9AAEA3">11%</tspan></text>
+<text x="516.2" y="327" font-family="-apple-system, 'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="12" fill="#EAF2EC"><tspan font-weight="700">Python</tspan> <tspan fill="#9AAEA3">10%</tspan></text>
 </svg>
